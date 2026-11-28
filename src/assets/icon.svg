@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"
+     role="img" aria-label="Калькулятор тортов">
+  <title>Калькулятор тортов</title>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#fdf3e3"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#e6cfae" stroke-width="2"/>
+  <rect x="10" y="44" width="44" height="6" rx="3" fill="#d3b184"/>
+  <ellipse cx="32" cy="44" rx="22" ry="3" fill="#e6cfae" opacity="0.7"/>
+  <rect x="14" y="36" width="36" height="9" rx="2" fill="#b9834c"/>
+  <rect x="14" y="29" width="36" height="7" fill="#fff4e0"/>
+  <rect x="14" y="21" width="36" height="8" rx="2" fill="#c9945c"/>
+  <path d="M14 24 C20 27, 26 27, 32 24 C38 27, 44 27, 50 24 L50 29 L14 29 Z" fill="#f6e3c8"/>
+  <circle cx="32" cy="15" r="4.5" fill="#a23a4a"/>
+  <path d="M32 11 C33 8.5, 35.5 7.5, 36.5 6" fill="none" stroke="#5b3a22" stroke-width="1.6"
+        stroke-linecap="round"/>
+</svg>

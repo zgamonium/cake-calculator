@@ -1,0 +1,162 @@
+/**
+ * Калькулятор тортов — базовый слой: reset, токены, типографика.
+ * Никаких внешних ресурсов и @import: всё работает офлайн и по file://.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:root {
+  --cream-0: #fffdf9;
+  --cream-1: #fffbf3;
+  --cream-2: #fdf3e3;
+  --cream-3: #f6e3c8;
+  --cream-4: #efd6b0;
+  --caramel-400: #d7a164;
+  --caramel-500: #c1854a;
+  --caramel-600: #8e5726;
+  --caramel-700: #7a4a1f;
+  --choco-600: #6b4a33;
+  --choco-700: #5b3a22;
+  --choco-800: #42291a;
+  --choco-900: #2e1d12;
+  --berry-600: #8f2f3d;
+  --danger-bg: #fbe8e6;
+  --danger-border: #c4675f;
+  --danger-text: #79191c;
+  --line: #e6cfae;
+  --line-strong: #d3b184;
+  --focus: #1f5fa8;
+  --shadow-sm: 0 1px 2px rgba(46, 29, 18, 0.08);
+  --shadow-md: 0 8px 22px rgba(46, 29, 18, 0.1);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --gap: 20px;
+  --page-max: 1180px;
+  --ease: cubic-bezier(0.2, 0.6, 0.3, 1);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--choco-900);
+  background-color: var(--cream-1);
+  background-image:
+    radial-gradient(1200px 520px at 8% -12%, rgba(215, 161, 100, 0.22), rgba(215, 161, 100, 0) 70%),
+    radial-gradient(900px 460px at 100% 0%, rgba(193, 133, 74, 0.16), rgba(193, 133, 74, 0) 72%);
+  background-repeat: no-repeat;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.25;
+  color: var(--choco-900);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+h4 {
+  font-size: 0.95rem;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button[disabled] {
+  cursor: default;
+}
+
+output,
+span,
+label {
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 10px 16px;
+  background: var(--caramel-600);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0 0 var(--radius-sm) 0;
+  z-index: 20;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

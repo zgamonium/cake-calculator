@@ -1,0 +1,44 @@
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+windows/wwwroot/
+*.exe
+*.msi
+*.pdb
+*.dll
+*.nupkg
+*.snupkg
+
+# IDE / editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs / temp
+*.log
+*.tmp
+*.bak
+tests/.tmp/
+tests/results/
+docs/screenshots/*.tmp
+
+# Secrets / local credentials
+git_key.txt
+*.token
+gh_token*
+
+# Packaging caches
+packages/
+*.zip
+*.7z

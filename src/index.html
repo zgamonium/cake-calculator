@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#8e5726">
+  <meta name="description" content="Калькулятор тортов: пересчёт ингредиентов по диаметру и количеству коржей. Работает офлайн, без интернета.">
+  <title>Калькулятор тортов</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <div class="print-only" id="print-header">Торт: —</div>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="app-header">
+    <div class="wrap app-header__inner">
+      <div class="app-header__titles">
+        <h1 class="app-title">Калькулятор тортов</h1>
+        <p class="app-subtitle">Пересчёт ингредиентов по диаметру и числу коржей. Работает без интернета.</p>
+      </div>
+      <span class="badge" id="version-badge">v1.0.0</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="banner no-print" id="data-banner" role="alert" hidden>
+      <strong class="banner__title">Данные рецептов повреждены</strong>
+      <p class="banner__text">Часть рецептов не прошла проверку схемы. Калькулятор продолжает работать,
+        но цифры могут быть неполными.</p>
+      <ul class="banner__list" id="data-banner-list"></ul>
+    </div>
+  </div>
+
+  <main class="wrap layout" id="main">
+    <div class="layout__side">
+      <section class="panel panel--recipes no-print" aria-labelledby="recipes-heading">
+        <h2 class="panel__title" id="recipes-heading">Торт</h2>
+        <div class="recipes" id="recipe-list" role="group" aria-labelledby="recipes-heading"></div>
+      </section>
+
+      <section class="panel panel--params no-print" aria-labelledby="params-heading">
+        <h2 class="panel__title" id="params-heading">Параметры</h2>
+
+        <div class="param">
+          <label class="param__label" for="diameter-range">Диаметр, см</label>
+          <div class="param__controls">
+            <button type="button" class="stepper" data-param="diameter" data-step="-1"
+              aria-label="Уменьшить диаметр">−</button>
+            <input class="param__number" id="diameter-number" type="number" inputmode="numeric"
+              min="12" max="32" step="1" value="18" aria-label="Диаметр в сантиметрах">
+            <button type="button" class="stepper" data-param="diameter" data-step="1"
+              aria-label="Увеличить диаметр">+</button>
+          </div>
+          <input class="param__range" id="diameter-range" type="range" min="12" max="32" step="1"
+            value="18" aria-label="Диаметр: от 12 до 32 см, значение в сантиметрах">
+          <p class="param__hint">от 12 до 32 см</p>
+        </div>
+
+        <div class="param">
+          <label class="param__label" for="layers-range">Коржей, шт.</label>
+          <div class="param__controls">
+            <button type="button" class="stepper" data-param="layers" data-step="-1"
+              aria-label="Уменьшить количество коржей">−</button>
+            <input class="param__number" id="layers-number" type="number" inputmode="numeric"
+              min="1" max="16" step="1" value="8" aria-label="Количество коржей">
+            <button type="button" class="stepper" data-param="layers" data-step="1"
+              aria-label="Увеличить количество коржей">+</button>
+          </div>
+          <input class="param__range" id="layers-range" type="range" min="1" max="16" step="1"
+            value="8" aria-label="Количество коржей: от 1 до 16">
+          <p class="param__hint">от 1 до 16</p>
+        </div>
+
+        <button type="button" class="btn btn--ghost btn--reset" id="reset-params">Сброс к базовым</button>
+      </section>
+    </div>
+
+    <div class="layout__main">
+      <section class="panel panel--summary no-print" aria-labelledby="summary-heading">
+        <h2 class="panel__title" id="summary-heading">Сводка</h2>
+        <p class="summary" id="summary" aria-live="polite" aria-atomic="true">—</p>
+        <p class="summary__meta" id="summary-meta">—</p>
+      </section>
+
+      <section class="panel panel--ingredients" aria-labelledby="ingredients-heading">
+        <div class="panel__head">
+          <h2 class="panel__title" id="ingredients-heading">Ингредиенты</h2>
+          <div class="progress-wrap no-print" id="progress-wrap">
+            <span class="progress-text" id="progress-text" aria-live="polite" aria-atomic="true">Взвешено 0 из 0</span>
+            <progress class="progress-bar" id="progress-bar" max="14" value="0"
+              aria-label="Прогресс взвешивания">0 из 14</progress>
+          </div>
+        </div>
+        <div class="blocks" id="blocks"></div>
+      </section>
+
+      <div class="actions no-print">
+        <button type="button" class="btn btn--primary" id="copy-list">Скопировать список</button>
+        <button type="button" class="btn btn--secondary" id="print-page">Печать</button>
+      </div>
+
+      <section class="panel panel--tech" aria-labelledby="tech-heading">
+        <h2 class="panel__title" id="tech-heading">Технологическая карта</h2>
+        <details class="tech" id="tech-details">
+          <summary class="tech__summary" id="tech-summary">Показать техкарту</summary>
+          <div class="tech__body" id="tech-body"></div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer no-print">
+    <div class="wrap">
+      Все расчёты выполняются локально на этом компьютере. Приложение не использует интернет.
+    </div>
+  </footer>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <p class="wrap">Для работы калькулятора необходим включённый JavaScript.</p>
+  </noscript>
+
+  <script src="js/recipes.js"></script>
+  <script src="js/scale.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/clipboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

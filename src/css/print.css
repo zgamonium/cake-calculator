@@ -1,0 +1,325 @@
+@charset "UTF-8";
+
+/**
+ * Калькулятор тортов — чистая печать (docs/CONTRACT.md §7).
+ *
+ * Правила: только чёрный текст, без фонов, теней и декоративных панелей;
+ * управляющие элементы (выбор торта, параметры, кнопки, тост) скрываются;
+ * строки и блоки не разрываются между страницами.
+ */
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  /* --- скрыть интерфейс управления ------------------------------------- */
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .app-header,
+  .app-footer,
+  .skip-link {
+    display: none !important;
+  }
+
+  /* --- базовая типографика печати -------------------------------------- */
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000;
+  }
+
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    background-image: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  b {
+    color: #000000;
+  }
+
+  h2 {
+    font-size: 12pt;
+    padding-bottom: 1mm;
+    border-bottom: 1pt solid #000000;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 11pt;
+  }
+
+  .wrap {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .layout,
+  .layout__side,
+  .layout__main {
+    display: block;
+    padding: 0;
+    margin: 0;
+  }
+
+  .layout__main {
+    margin: 0;
+  }
+
+  /* --- панели и блоки: рамки вместо фонов ------------------------------- */
+  .panel {
+    padding: 0;
+    margin: 0 0 5mm;
+    border: 0;
+    border-radius: 0;
+    background: #ffffff !important;
+  }
+
+  .panel__title {
+    margin-bottom: 2mm;
+  }
+
+  .panel__head {
+    display: block;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .panel--ingredients {
+    break-inside: auto;
+  }
+
+  .blocks {
+    display: block;
+  }
+
+  .block {
+    margin: 0 0 4mm;
+    border: 0.5pt solid #666666;
+    border-radius: 0;
+    background: #ffffff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .block__title {
+    padding: 1.5mm 2mm;
+    border-bottom: 0.5pt solid #666666;
+    background: #ffffff !important;
+    color: #000000;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .block__total {
+    color: #000000;
+  }
+
+  /* --- строки ингредиентов: квадраты вместо чекбоксов ------------------- */
+  .ing {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ing + .ing {
+    border-top: 0.5pt dotted #999999;
+  }
+
+  .ing__label {
+    display: block;
+    padding: 1.2mm 2mm;
+    border-radius: 0;
+    background: #ffffff !important;
+  }
+
+  .ing.is-checked,
+  .ing.is-checked .ing__label {
+    background: #ffffff !important;
+  }
+
+  .ing__check {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-block;
+    width: 3.6mm;
+    height: 3.6mm;
+    margin: 0 2mm 0 0;
+    padding: 0;
+    border: 0.5pt solid #000000;
+    border-radius: 0;
+    background: #ffffff !important;
+    vertical-align: -0.4mm;
+    accent-color: transparent;
+    color: transparent;
+  }
+
+  /* квадрат всегда пустой, независимо от отметки на экране */
+  .ing__check:checked {
+    background: #ffffff !important;
+    color: transparent;
+  }
+
+  .ing__check::before,
+  .ing__check::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .ing__text {
+    display: inline;
+    vertical-align: top;
+  }
+
+  .ing__name {
+    display: inline;
+    font-size: 10.5pt;
+    color: #000000;
+  }
+
+  .ing__note {
+    display: inline;
+    font-size: 9pt;
+    color: #333333;
+  }
+
+  .ing__note::before {
+    content: " (";
+  }
+
+  .ing__note::after {
+    content: ")";
+  }
+
+  .ing__grams {
+    float: right;
+    font-size: 10.5pt;
+    color: #000000;
+    font-weight: 700;
+  }
+
+  .ing__count {
+    color: #000000;
+  }
+
+  .ing--empty .ing__label {
+    color: #333333;
+  }
+
+  /* --- технологическая карта всегда раскрыта --------------------------- */
+  /* Chromium 131+ прячет содержимое закрытого <details> через
+     ::details-content { content-visibility: hidden }, поэтому печати
+     недостаточно display:block у детей. */
+  .tech::details-content {
+    content-visibility: visible !important;
+  }
+
+  .tech {
+    display: block;
+    border: 0;
+    border-radius: 0;
+    background: #ffffff !important;
+  }
+
+  .tech__summary {
+    display: none !important;
+  }
+
+  .tech__body {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 10pt;
+  }
+
+  .tech__group {
+    margin-bottom: 2.5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tech__group h4 {
+    margin-bottom: 0.8mm;
+    color: #000000;
+  }
+
+  .tech__group p {
+    color: #000000;
+  }
+
+  .tech__tips {
+    display: block;
+    padding-left: 5mm;
+    list-style: disc;
+  }
+
+  .tech__tips li {
+    margin-bottom: 0.8mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* --- шапка печатной версии ------------------------------------------- */
+  /* Печатная шапка — первый элемент <body>: на бумаге она открывает лист,
+     а не завершает его (перенос из конца документа в начало, 2026-11-28). */
+  #print-header {
+    display: block !important;
+    margin: 0 0 4mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1.5pt solid #000000;
+    font-size: 13pt;
+    font-weight: 700;
+    color: #000000;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  #print-header::before {
+    content: "Калькулятор тортов · пересчёт ингредиентов и технологическая карта";
+    display: block;
+    margin-bottom: 1.2mm;
+    font-size: 8.5pt;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #444444;
+  }
+
+  /* --- предупреждение о данных: на бумаге не нужно --------------------- */
+  .banner,
+  .toast,
+  .progress-wrap,
+  .actions,
+  .recipes,
+  .panel--params,
+  .panel--summary {
+    display: none !important;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+}

@@ -1,0 +1,57 @@
+name: 💡 Предложение
+description: Новый торт, функция или улучшение интерфейса
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Что предлагаете
+      options:
+        - Новый рецепт торта
+        - Улучшение пересчёта
+        - Интерфейс / доступность
+        - Печать / экспорт
+        - Сборка / установка
+        - Другое
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решает
+      placeholder: "Хочу печатать список продуктов в двух экземплярах…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+    validations:
+      required: true
+
+  - type: textarea
+    id: recipe
+    attributes:
+      label: Если это новый рецепт — данные
+      description: |
+        Приложите состав в граммах, базовый диаметр и число коржей, температуру и время выпечки,
+        минимум две ссылки на источники. Схема данных — `docs/CONTRACT.md` §4.
+      placeholder: |
+        Торт: …
+        База: 20 см / 3 коржа / 10 порций
+        Коржи: …
+        Крем: …
+        Пропитка/начинка: …
+        Выпечка: 180 °C, 40 мин
+        Источники: …
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Предложение не дублирует существующие issue
+          required: true

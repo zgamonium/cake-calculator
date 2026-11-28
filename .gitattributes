@@ -1,0 +1,38 @@
+# Нормализация переводов строк
+* text=auto eol=lf
+
+# Windows-скрипты и проекты — CRLF
+*.ps1   text eol=crlf
+*.psm1  text eol=crlf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+*.iss   text eol=crlf
+*.nsi   text eol=crlf
+*.cs    text eol=crlf
+*.csproj text eol=crlf
+*.sln   text eol=crlf
+*.manifest text eol=crlf
+*.resx  text eol=crlf
+
+# Бинарные файлы
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.exe   binary
+*.msi   binary
+*.zip   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+
+# Явно текстовые
+*.js    text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf

@@ -1,0 +1,86 @@
+name: 🐛 Сообщение об ошибке
+description: Что-то считает неверно, падает или выглядит сломанным
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт! Пожалуйста, проверьте, нет ли уже похожего issue.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область
+      options:
+        - Пересчёт ингредиентов (неверные граммы)
+        - Интерфейс / вёрстка
+        - Печать
+        - Установка / запуск приложения
+        - Данные рецепта (состав, техкарта)
+        - Другое
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      description: Чем конкретнее, тем быстрее починим.
+      placeholder: |
+        1. Открыть «Медовик»
+        2. Диаметр 24, коржей 8
+        3. Смотрю на «Крем» — сумма 1030 г не меняется
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение
+      placeholder: "Крем должен пересчитаться по площади: 1030 × (24/18)² ≈ 1831 г"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактическое поведение
+      placeholder: "Остаётся 1030 г, коэффициент крема ×1,00"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия приложения
+      placeholder: "1.0.0 (бейдж в правом верхнем углу)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Windows
+      options:
+        - Windows 11
+        - Windows 10
+        - Другая (уточните ниже)
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Скриншоты и логи
+      description: Перетащите файлы сюда. Для «неверных граммов» приложите скриншот с параметрами.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я проверил(а), что это не уже известное ограничение из README
+          required: true
+        - label: Я использую официальную сборку из Releases
+          required: false

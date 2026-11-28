@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: "nuget"
+    directory: "/windows/CakeCalculator"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    groups:
+      webview2:
+        patterns:
+          - "Microsoft.Web.WebView2"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+      - "ci"
