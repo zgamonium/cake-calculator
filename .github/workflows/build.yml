@@ -35,6 +35,7 @@ jobs:
       - name: Версии инструментов
         run: |
           dotnet --version
+          dotnet --list-sdks
           $PSVersionTable.PSVersion.ToString()
           (Get-Command msedge.exe -ErrorAction SilentlyContinue).Source
           "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" | ForEach-Object { "$_ -> $(Test-Path $_)" }
@@ -52,6 +53,7 @@ jobs:
       - name: Отчёт о тестах в артефакты
         if: always()
         run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
           if (Test-Path docs/TEST-REPORT.md) {
             Copy-Item docs/TEST-REPORT.md artifacts/TEST-REPORT.md -Force
           }

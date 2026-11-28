@@ -47,14 +47,25 @@ function Resolve-Dotnet {
 
     foreach ($c in $candidates) {
         if (-not $c -or -not (Test-Path $c)) { continue }
-        $v = & $c --version 2>$null
-        if ($LASTEXITCODE -eq 0 -and $v -match '^8\.\d+\.\d+') {
-            return [pscustomobject]@{ Path = $c; Version = $v.Trim() }
+        # Берём список SDK, а не `dotnet --version`: на машине с SDK 9/10/11
+        # последний по умолчанию, но net8.0-windows собирается и ими.
+        $lines = & $c --list-sdks 2>$null
+        if ($LASTEXITCODE -ne 0) { continue }
+        $versions = @()
+        foreach ($line in $lines) {
+            if ("$line" -match '^(\d+)\.(\d+)\.(\d+)') {
+                if ([int]$Matches[1] -ge 8) { $versions += "$($Matches[1]).$($Matches[2]).$($Matches[3])" }
+            }
         }
+        if ($versions.Count -eq 0) { continue }
+        $ordered = @($versions | Sort-Object { [version]$_ } -Descending)
+        $pick = $ordered | Where-Object { $_ -like '8.*' } | Select-Object -First 1
+        if (-not $pick) { $pick = $ordered[0] }
+        return [pscustomobject]@{ Path = $c; Version = $pick }
     }
 
     throw @"
-Не найден .NET SDK 8.x. Установите его per-user:
+Не найден .NET SDK 8.x (или новее). Установите SDK 8 per-user:
   `$dir = "`$env:LOCALAPPDATA\dotnet-sdk"
   Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile "`$env:TEMP\dotnet-install.ps1"
   powershell.exe -NoProfile -File "`$env:TEMP\dotnet-install.ps1" -Channel 8.0 -InstallDir `$dir -NoPath
