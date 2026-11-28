@@ -101,9 +101,16 @@ function Invoke-ServerChecks {
 
     $traversal = Invoke-HttpProbe -Url "http://localhost:$Port/%2e%2e/README.md"
     $traversal2 = Invoke-HttpProbe -Url "http://localhost:$Port/..%2f..%2fREADME.md"
-    Add-Check -List $checks -Id 'SV-05' -Ok ($traversal.Status -eq 403 -and $traversal2.Status -eq 403) `
-        -Title 'Выход за каталог (path traversal) → 403, файлы репозитория не отдаются' `
-        -Detail "HTTP $($traversal.Status) / $($traversal2.Status)"
+    $traversal3 = Invoke-HttpProbe -Url "http://localhost:$Port/..%2f..%2fsrc%2fjs%2fapp.js"
+    # Отказ бывает 403 (осознанный) или 404 (HttpListener нормализует %2e%2e по-разному
+    # на разных версиях Windows). Проверяем главное: файл не отдан.
+    $probes = @($traversal, $traversal2, $traversal3)
+    $leaked = @($probes | Where-Object {
+            -not (($_.Status -in 400, 403, 404) -and ($_.Body -notmatch 'CakeCalculator|Калькулятор тортов|function\s'))
+        })
+    Add-Check -List $checks -Id 'SV-05' -Ok ($leaked.Count -eq 0) `
+        -Title 'Выход за каталог (path traversal) отклоняется (403/404), файлы репозитория не отдаются' `
+        -Detail "HTTP $($traversal.Status) / $($traversal2.Status) / $($traversal3.Status)"
 
     $post = Invoke-HttpProbe -Url "http://localhost:$Port/index.html" -Method POST
     Add-Check -List $checks -Id 'SV-06' -Ok ($post.Status -eq 405) `
@@ -116,7 +123,9 @@ function Invoke-ServerChecks {
     try {
         $headResponse = Invoke-WebRequest -Uri "http://localhost:$Port/index.html" -Method Head -UseBasicParsing -TimeoutSec 5
         $headStatus = [int]$headResponse.StatusCode
-        $headLength = [int]$headResponse.Headers['Content-Length']
+        $cl = $headResponse.Headers['Content-Length']
+        if ($cl -is [array]) { $cl = $cl[0] }   # PowerShell 7 отдаёт заголовок массивом
+        if ($cl) { $headLength = [int]$cl }
     }
     catch {
         $headError = $_.Exception.Message
