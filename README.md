@@ -7,6 +7,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-f0a020)](CHANGELOG.md)
 [![Offline](https://img.shields.io/badge/network-0%20requests-2ea44f)](#приватность-и-офлайн)
+[![build](https://github.com/zgamonium/cake-calculator/actions/workflows/build.yml/badge.svg)](https://github.com/zgamonium/cake-calculator/actions/workflows/build.yml)
 
 ![Главное окно приложения](docs/screenshots/app-desktop.png)
 

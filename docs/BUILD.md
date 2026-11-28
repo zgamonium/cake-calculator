@@ -228,6 +228,7 @@ artifacts\CakeCalculator-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTAR
 - Проверки для CI: `scripts\install-test.ps1` (нужен интерактивный рабочий стол? нет — установка/удаление
   идут тихо, но проверка окна и снимки требуют сессии пользователя), `scripts\test-print.ps1`.
 - `build.ps1` не требует env-переменных и не пишет за пределы репозитория, кроме `%TEMP%` и NuGet-кэша.
-- Готовый workflow лежит в `docs/ci/build.yml`; чтобы включить CI, скопируйте его в
-  `.github/workflows/build.yml` (push workflow-файлов требует у PAT scope `workflow`, поэтому
-  файл убран из `.github/workflows/` — через веб-интерфейс GitHub он добавляется без токена).
+- Workflow: `.github/workflows/build.yml` — на `main` собирает и гоняет тесты, на теге `v*`
+  дополнительно публикует `.exe`, установщик и `SHA256SUMS.txt` в GitHub Release
+  (`softprops/action-gh-release`). Запуск вручную — `workflow_dispatch`.
+  Push workflow-файлов требует у PAT scope `workflow`.

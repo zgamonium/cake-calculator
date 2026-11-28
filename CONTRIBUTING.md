@@ -86,11 +86,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\run-all.ps1           
 
 Репозиторий: <https://github.com/zgamonium/cake-calculator>.
 
-Релиз 1.0.0 собран и выложен вручную. Для следующих релизов удобен CI: workflow лежит
-в [`docs/ci/build.yml`](docs/ci/build.yml) — скопируйте его в `.github/workflows/build.yml`,
-и push тега `vX.Y.Z` будет собирать `.exe`, установщик и `SHA256SUMS.txt` и прикладывать
-их к GitHub Release. В `.github/workflows/` файл не лежит, потому что push workflow-файлов
-требует у токена scope `workflow` (через веб-интерфейс GitHub файл добавляется без него).
+Релиз 1.0.0 собран и выложен вручную. Дальше релизы делает CI
+([`.github/workflows/build.yml`](.github/workflows/build.yml)): push тега `vX.Y.Z` собирает
+`.exe`, установщик и `SHA256SUMS.txt`, прогоняет тесты и прикладывает артефакты к GitHub
+Release. Обычный push в `main` запускает только сборку и тесты.
 
 Для своего форка замените логин `zgamonium` в `README.md`, `CHANGELOG.md` и
 `installer/CakeCalculator.iss` (`AppPublisherURL`, `AppSupportURL`), пересоберите
