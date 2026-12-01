@@ -62,7 +62,7 @@ jobs:
           }
 
       - name: Загрузка артефактов
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: CakeCalculator-win-x64
           path: artifacts/**
